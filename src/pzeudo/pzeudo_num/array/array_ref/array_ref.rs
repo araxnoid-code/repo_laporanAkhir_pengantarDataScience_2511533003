@@ -3,7 +3,7 @@ use std::marker::PhantomData;
 use crate::prelude::*;
 
 pub struct ArrayRef<'a, F, T> {
-    pub(crate) data: &'a [F],
+    pub data: &'a [F],
     pub(crate) offset: usize,
     pub(crate) stride: &'a [usize],
     pub(crate) shape: &'a [usize],

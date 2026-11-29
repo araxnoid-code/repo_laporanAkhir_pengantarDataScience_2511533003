@@ -4,7 +4,13 @@ version = "0.0.4-dev.1"
 edition = "2024"
 license = "MIT"
 description = "a Deep Learning library"
-keywords = ["AI", "machine-learning", "deep-learning", "neural-network", "tensor"]
+keywords = [
+    "AI",
+    "machine-learning",
+    "deep-learning",
+    "neural-network",
+    "tensor",
+]
 
 [lib]
 path = "./src/pzeudo/mod.rs"
@@ -14,5 +20,11 @@ matrixmultiply = "0.3.10"
 num-traits = "0.2.19"
 rand = "0.10.2"
 rand_distr = "0.6.0"
-serde = {version = "1.0.229", features = ["derive"]}
+serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
+plotters = "0.3.7"
+polars = { version = "0.55.2", features = ["lazy", "dtype-struct"] }
+
+axum = "0.8"                                            # Disarankan menggunakan versi 0.8
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.7.1", features = ["cors"] }

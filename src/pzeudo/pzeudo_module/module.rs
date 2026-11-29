@@ -8,6 +8,10 @@ pub struct Module<F, M> {
 }
 
 impl<F, M> Module<F, M> {
+    pub fn get_model(&self) -> &M {
+        self.model.as_ref().unwrap()
+    }
+
     pub fn new(model: M, builder: ModuleBuilder<F>) -> Module<F, M> {
         Module {
             model: Some(model),

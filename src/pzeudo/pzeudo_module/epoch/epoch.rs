@@ -9,7 +9,8 @@ impl<F, M> Module<F, M> {
     pub fn epoch<T, O>(
         &mut self,
         epoch_builder: EpochBuilder<T>,
-        f: fn(usize, &Module<F, M>, &mut M, &T) -> Result<O, PzeudoErr>,
+        // f: fn(usize, &Module<F, M>, &mut M, &T) -> Result<O, PzeudoErr>,
+        mut f: impl FnMut(usize, &Module<F, M>, &mut M, &T) -> Result<O, PzeudoErr>,
     ) -> Result<(), PzeudoErr> {
         let mut model = self.model.take().unwrap();
         for i in 0..epoch_builder.epoch {
